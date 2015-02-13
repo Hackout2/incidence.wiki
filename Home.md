@@ -36,5 +36,8 @@ demo("incidence", package="incidence",ask=TRUE)
 
 data("hagelloch.obk")
 inc <- get.incidence2(hagelloch.obk, "timeERU", doBy=c("SEX"), add.zero=FALSE)
+dg <- dygraph(inc2xts(sts.xts), main = "Hagelloch") %>%
+  dyRangeSelector(dateWindow = range(index(sts.xts)))
+dg
 
 ```
