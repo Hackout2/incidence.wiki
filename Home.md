@@ -26,4 +26,8 @@ head(zombie_outbreak)
 mapIncidence(head(zombie_outbreak,5000), 3, 
              "x.coord","y.coord", fill.by="gender", 
              zoom=12)
+
+#Show  conversion from linelist to time series object and animate the locations using the surveillance package.
+demo("hagelloch", package="incidence")
+
 ```
