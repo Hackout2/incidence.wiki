@@ -28,16 +28,18 @@ mapIncidence(head(zombie_outbreak,5000), 3,
              "x.coord","y.coord", fill.by="gender", 
              zoom=12)
 
-#Show conversion from linelist to time series animate using the surveillance package.
-demo("hagelloch", package="incidence")
+#Get the epi curve for the Hagelloch data and visualize using the dygraphs package
+data("hagelloch.obk")
+library("dygraphs")
+sts.xts <- inc2xts(get.incidence2(hagelloch.obk, "timeERU", doBy=c("SEX"), add.zero=FALSE))
+dg <- dygraph(sts.xts, main = "Hagelloch") %>%
+  dyRangeSelector(dateWindow = range(index(sts.xts)))
+dg
 
 #Demo of the linelist2xts function
 demo("incidence", package="incidence",ask=TRUE)
 
-data("hagelloch.obk")
-inc <- get.incidence2(hagelloch.obk, "timeERU", doBy=c("SEX"), add.zero=FALSE)
-dg <- dygraph(inc2xts(sts.xts), main = "Hagelloch") %>%
-  dyRangeSelector(dateWindow = range(index(sts.xts)))
-dg
+#Show conversion from linelist to time series animate using the surveillance package.
+demo("hagelloch", package="incidence")
 
 ```
