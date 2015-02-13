@@ -2,6 +2,7 @@ About the *incidence* package
 -----------------------------
 This package provides resources for incidence computation and visualisation based on outbreak line-lists. These resources include:
 - get.incidence2: extensions of the OutbreakTools::get.incidence function to allow for doBy statements and conversion to xts/zoo objects
+- linelist2xts: takes a linelist in a dataframe and aggregates in flexible fashion using LHSVar ~ RHSVar, with the dates being 'massaged' by a date projection function (e.g. to boil down to monday of the ISO week, start of the month, etc)
 - plotIncidence: plot incidence as histograms
 - mapIncidence: animate incidence in space and time using maps and time series
 - data: Hagelloch 1861 measles outbreak (as obkData object)
@@ -32,5 +33,8 @@ demo("hagelloch", package="incidence")
 
 #Demo of the linelist2xts function
 demo("incidence", package="incidence",ask=TRUE)
+
+data("hagelloch.obk")
+inc <- get.incidence2(hagelloch.obk, "timeERU", doBy=c("SEX"), add.zero=FALSE)
 
 ```
