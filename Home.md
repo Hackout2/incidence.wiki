@@ -19,8 +19,8 @@ install_github("Hackout2/incidence")
 Examples of the main functions:
 ```r
 ## try plotIncidence
-library(incidence)
-example(plotIncidence)
+library("incidence")
+example("plotIncidence")
 
 ## try mapIncidence 
 head(zombie_outbreak)
@@ -31,8 +31,8 @@ mapIncidence(head(zombie_outbreak,5000), 3,
 #Get the epi curve for the Hagelloch data and visualize using
 #the dygraphs package
 data("hagelloch.obk")
-library("dygraphs")
 sts.xts <- inc2xts(get.incidence2(hagelloch.obk, "timeERU", doBy=c("SEX"), add.zero=FALSE))
+library("dygraphs")
 dg <- dygraph(sts.xts, main = "Hagelloch") %>%
   dyRangeSelector(dateWindow = range(index(sts.xts)))
 dg
