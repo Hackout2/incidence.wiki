@@ -1,0 +1,29 @@
+About the *incidence* package
+-----------------------------
+This package provides resources for incidence computation and visualisation based on outbreak line-lists. These resources include:
+- get.incidence2: extensions of the OutbreakTools::get.incidence function to allow for doBy statements and conversion to xts/zoo objects
+- plotIncidence: plot incidence as histograms
+- mapIncidence: animate incidence in space and time using maps and time series
+- data: Hagelloch 1861 measles outbreak (as obkData object)
+ 
+
+Using the *incidence* package
+-------------
+To install it: 
+```r
+library(devtools)
+install_github("Hackout2/incidence")
+```
+
+Examples of the main functions:
+```r
+## try plotIncidence
+library(incidence)
+example(plotIncidence)
+
+## try mapIncidence 
+head(zombie_outbreak)
+mapIncidence(head(zombie_outbreak,5000), 3, 
+             "x.coord","y.coord", fill.by="gender", 
+             zoom=12)
+```
