@@ -52,4 +52,4 @@ Showcase of the *incidence* package
 Sometimes, a collection of pictures motivates more than 1,000 lines of code
 
 - Dynamic time series using the *dygraphs* package<p>
-  ![Image](hagelloch-ts.png)
+  ![Image](https://github.com/Hackout2/incidence/wiki/hagelloch-ts.png)
