@@ -45,3 +45,10 @@ demo("incidence", package="incidence",ask=TRUE)
 demo("hagelloch", package="incidence")
 
 ```
+
+Showcase of the *incidence* package
+----------------
+
+Sometimes, a collection of pictures motivates more than 1,000 lines of code
+
+[Dynamic time series](hagelloch-ts.html) using the *dygraphs* package
