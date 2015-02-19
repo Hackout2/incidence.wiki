@@ -30,6 +30,7 @@ mapIncidence(head(zombie_outbreak,5000), 3,
 
 #Get the epi curve for the Hagelloch data and visualize using
 #the dygraphs package
+library("xts")
 data("hagelloch.obk")
 sts.xts <- inc2xts(get.incidence2(hagelloch.obk, "timeERU", doBy=c("SEX"), add.zero=FALSE))
 library("dygraphs")
