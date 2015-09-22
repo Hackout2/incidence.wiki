@@ -24,9 +24,9 @@ example("plotIncidence")
 
 ## try mapIncidence 
 head(zombie_outbreak)
-mapIncidence(head(zombie_outbreak,30000), 3, 
-             "x.coord","y.coord", fill.by="gender", 
-             zoom=12)
+mapIncidence(head(zombie_outbreak,20000), 3,
+             "x.coord","y.coord", fill.by="gender",
+             jitter=0, zoom=15)
 
 #Get the epi curve for the Hagelloch data and visualize using
 #the dygraphs package
